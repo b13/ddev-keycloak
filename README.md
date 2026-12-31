@@ -24,6 +24,8 @@ mostly buried behind firewalls and other security mechanism.
 The add-on works with any DDEV project. If you want to connect Keycloak to
 TYPO3, see our
 [Keycloak integration for TYPO3](https://b13.com/typo3-expertise/integrations/keycloak?utm_source=readme&utm_medium=referral&utm_campaign=ddev-keycloak).
+Our [Single Sign-On extension](https://b13.com/products/single-sign-on-for-typo3?utm_source=readme&utm_medium=referral&utm_campaign=ddev-keycloak)
+connects TYPO3 to Keycloak via SAML 2.0.
 
 ## Installation
 
