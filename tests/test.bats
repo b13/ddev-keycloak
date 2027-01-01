@@ -55,6 +55,26 @@
     [[ "$output" != *"http://keycloak:8080"* ]]
 }
 
+@test "The DDEV project name is available for placeholders in realm files" {
+    ddev exec bash -c "until nc -z keycloak 8080; do sleep 2; done;"
+
+    # Checked first: without it Keycloak exits on the invalid URL and the import waits forever
+    run ddev exec -s keycloak printenv DDEV_PROJECT
+    [ "$status" -eq 0 ]
+    [[ "$output" == "${PROJNAME}" ]]
+
+    echo '{"realm":"placeholder","enabled":true,"clients":[{"clientId":"https://${DDEV_PROJECT}.ddev.site/","redirectUris":["https://${DDEV_PROJECT}.ddev.site/*"]}]}' \
+        > "${TESTDIR}/.ddev/keycloak/import/placeholder-realm.json"
+    run ddev kcctl import
+    [ "$status" -eq 0 ]
+
+    run ddev exec -s keycloak bash -c "/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin --password password && /opt/keycloak/bin/kcadm.sh get clients -r placeholder --fields clientId"
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"https://${PROJNAME}.ddev.site/"* ]]
+
+    rm -f "${TESTDIR}/.ddev/keycloak/import/placeholder-realm.json"
+}
+
 @test "Docker images are overridable via .ddev/.env.keycloak" {
     cd "${TESTDIR}"
 
