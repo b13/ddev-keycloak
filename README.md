@@ -35,6 +35,12 @@ For earlier versions of DDEV run
 ddev get b13/ddev-keycloak && ddev restart
 ```
 
+The included `ddev` realm is available after the first import:
+
+```bash
+ddev kcctl import
+```
+
 ### Using alternate images
 
 The add-on ships with a default Keycloak and MariaDB image, but both can be
@@ -94,6 +100,10 @@ Import realms and users:
 ```bash
 ddev kcctl import
 ```
+
+Realm files can use the placeholder `${DDEV_PROJECT}`, for example in client
+URLs: `https://${DDEV_PROJECT}.ddev.site/`. Keycloak replaces it with the name
+of the DDEV project on import.
 
 Export realms and users to `.ddev/keycloak/import`:
 
